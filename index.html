@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashi Divine — Sacred Store, Pujas & Astrology</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lato:wght@300;400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E8500A;
+    --gold: #C8971A;
+    --gold-light: #F0C040;
+    --night: #0F0F1E;
+    --deep: #1A1230;
+    --cream: #FDF6EC;
+    --ash: #F5F0E4;
+    --vermillion: #9B2226;
+    --maroon: #5C1010;
+    --text: #2A1A0A;
+    --muted: #7A6050;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(15,15,30,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,151,26,0.3);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.3rem;
+    letter-spacing: 0.05em; display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 1.1rem; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--saffron); color: white; border: none;
+    padding: 8px 20px; font-family: 'Lato', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.08em; cursor: pointer;
+    border-radius: 2px; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; background: var(--night);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding: 80px 5vw 60px;
+  }
+  .ganga-glow {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 35%;
+    background: linear-gradient(to top, rgba(200,151,26,0.12), transparent);
+    pointer-events: none;
+  }
+  .hero-arch {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 300px; border: 1px solid rgba(200,151,26,0.2);
+    border-bottom: none; border-radius: 300px 300px 0 0; pointer-events: none;
+  }
+  .diya-container {
+    position: absolute; bottom: 60px; left: 0; right: 0;
+    display: flex; justify-content: center; gap: 30px; pointer-events: none;
+  }
+  .diya {
+    width: 24px; height: 24px; position: relative; animation: flicker 1.5s ease-in-out infinite;
+  }
+  .diya:nth-child(2) { animation-delay: 0.3s; }
+  .diya:nth-child(3) { animation-delay: 0.6s; }
+  .diya:nth-child(4) { animation-delay: 0.2s; }
+  .diya:nth-child(5) { animation-delay: 0.8s; }
+  .diya-flame {
+    width: 8px; height: 14px; background: var(--gold-light);
+    border-radius: 50% 50% 0 0; margin: 0 auto;
+    box-shadow: 0 0 8px var(--gold), 0 0 20px rgba(200,151,26,0.5);
+  }
+  .diya-base {
+    width: 18px; height: 6px; background: #C8971A;
+    border-radius: 0 0 10px 10px; margin: 2px auto 0;
+  }
+  @keyframes flicker {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.75; transform: scale(0.95); }
+  }
+  .om-symbol {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 5rem; color: var(--gold); opacity: 0.15;
+    position: absolute; top: 80px; right: 8vw;
+    animation: pulse-om 4s ease-in-out infinite;
+  }
+  @keyframes pulse-om { 0%,100% { opacity: 0.1; } 50% { opacity: 0.22; } }
+  .hero-eyebrow {
+    font-family: 'Lato', sans-serif; font-size: 0.75rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif; font-size: clamp(2.8rem, 6vw, 5.5rem);
+    color: white; text-align: center; line-height: 1.1;
+    font-weight: 700; max-width: 850px;
+  }
+  .hero-title em { color: var(--gold); font-style: normal; }
+  .hero-sub {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 1.1rem; color: rgba(255,255,255,0.5);
+    margin-top: 8px; letter-spacing: 0.05em;
+  }
+  .hero-desc {
+    color: rgba(255,255,255,0.55); font-size: 1rem; text-align: center;
+    max-width: 520px; line-height: 1.8; margin-top: 24px;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; margin-top: 36px; flex-wrap: wrap; justify-content: center;
+  }
+  .btn-primary {
+    background: var(--saffron); color: white; border: none;
+    padding: 14px 32px; font-family: 'Cinzel', serif; font-size: 0.9rem;
+    letter-spacing: 0.08em; cursor: pointer; border-radius: 2px;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--gold);
+    border: 1px solid var(--gold); padding: 14px 32px;
+    font-family: 'Cinzel', serif; font-size: 0.9rem; letter-spacing: 0.08em;
+    cursor: pointer; border-radius: 2px; transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(200,151,26,0.1); }
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 64px; position: relative; z-index: 1;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--gold); font-weight: 700; }
+  .stat-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 90px 5vw; }
+  .section-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--saffron); margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700; line-height: 1.15;
+  }
+  .section-divider {
+    width: 60px; height: 2px; background: var(--gold); margin: 20px 0 40px;
+  }
+
+  /* ── STORE ── */
+  #store { background: var(--ash); }
+  .store-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; margin-bottom: 48px; }
+  .filter-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 7px 18px; border: 1px solid rgba(92,16,16,0.25);
+    background: white; color: var(--text); font-size: 0.8rem;
+    letter-spacing: 0.05em; cursor: pointer; border-radius: 20px;
+    transition: all 0.2s; font-family: 'Lato', sans-serif;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--saffron); color: white; border-color: var(--saffron); }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+  .product-card {
+    background: white; border-radius: 4px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); transition: all 0.25s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); }
+  .product-img {
+    height: 200px; background: var(--night);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; position: relative; overflow: hidden;
+  }
+  .product-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(200,151,26,0.1), transparent);
+  }
+  .product-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--saffron); color: white; font-size: 0.65rem;
+    letter-spacing: 0.1em; padding: 3px 8px; border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .product-body { padding: 18px; }
+  .product-cat { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .product-name { font-family: 'Cinzel', serif; font-size: 1rem; margin: 5px 0; font-weight: 600; }
+  .product-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+  .product-price { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--vermillion); font-weight: 700; }
+  .add-btn {
+    background: var(--night); color: var(--gold); border: none;
+    padding: 7px 14px; font-size: 0.78rem; cursor: pointer;
+    border-radius: 2px; transition: background 0.2s; letter-spacing: 0.05em;
+  }
+  .add-btn:hover { background: var(--saffron); color: white; }
+
+  /* ── PUJA BOOKING ── */
+  #puja { background: var(--cream); }
+  .puja-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start; }
+  .puja-list { display: flex; flex-direction: column; gap: 16px; }
+  .puja-card {
+    border: 1px solid rgba(200,151,26,0.2); padding: 20px 22px;
+    border-radius: 4px; cursor: pointer; transition: all 0.2s; background: white;
+    display: flex; gap: 16px; align-items: center;
+  }
+  .puja-card.selected, .puja-card:hover {
+    border-color: var(--saffron); background: rgba(232,80,10,0.04);
+  }
+  .puja-icon { font-size: 2rem; flex-shrink: 0; }
+  .puja-card-info h4 { font-family: 'Cinzel', serif; font-size: 0.95rem; margin-bottom: 4px; }
+  .puja-card-info p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+  .puja-price-tag { margin-left: auto; font-family: 'Cinzel', serif; color: var(--saffron); font-size: 1rem; white-space: nowrap; }
+
+  .booking-form { background: var(--night); padding: 40px; border-radius: 4px; }
+  .booking-form h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.3rem; margin-bottom: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block; font-size: 0.72rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 7px;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+    color: white; padding: 11px 14px; font-family: 'Lato', sans-serif; font-size: 0.9rem;
+    border-radius: 2px; outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group select option { background: var(--night); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .submit-btn {
+    width: 100%; background: var(--saffron); color: white; border: none;
+    padding: 15px; font-family: 'Cinzel', serif; font-size: 1rem; letter-spacing: 0.1em;
+    cursor: pointer; border-radius: 2px; transition: background 0.2s; margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--gold); }
+
+  /* ── ASTROLOGY ── */
+  #astrology { background: var(--night); }
+  #astrology .section-title { color: white; }
+  #astrology .section-eyebrow { color: var(--gold-light); }
+  .astro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; }
+  .astro-card {
+    border: 1px solid rgba(200,151,26,0.2); border-radius: 4px;
+    padding: 36px 28px; text-align: center; transition: all 0.25s;
+    background: rgba(255,255,255,0.03);
+  }
+  .astro-card:hover { border-color: var(--gold); background: rgba(200,151,26,0.06); transform: translateY(-4px); }
+  .astro-icon { font-size: 3rem; margin-bottom: 18px; }
+  .astro-card h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.1rem; margin-bottom: 10px; }
+  .astro-card p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+  .astro-card-price { font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.2rem; margin: 18px 0 16px; }
+  .astro-btn {
+    display: inline-block; border: 1px solid var(--gold); color: var(--gold);
+    padding: 10px 24px; font-family: 'Cinzel', serif; font-size: 0.82rem;
+    letter-spacing: 0.08em; cursor: pointer; border-radius: 2px;
+    transition: all 0.2s; background: transparent; width: 100%; text-align: center;
+  }
+  .astro-btn:hover { background: var(--gold); color: var(--night); }
+  .astro-btn.primary { background: var(--saffron); border-color: var(--saffron); color: white; }
+  .astro-btn.primary:hover { background: var(--gold); border-color: var(--gold); color: var(--night); }
+
+  /* PANDIT PROFILES */
+  .pandits-section { margin-top: 64px; }
+  .pandits-section h3 { font-family: 'Cinzel', serif; color: white; font-size: 1.3rem; margin-bottom: 30px; }
+  .pandits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .pandit-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(200,151,26,0.15);
+    border-radius: 4px; padding: 24px 20px; text-align: center;
+    transition: all 0.2s;
+  }
+  .pandit-card:hover { border-color: var(--gold); }
+  .pandit-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    border: 2px solid var(--gold); margin: 0 auto 14px;
+    background: var(--deep); display: flex; align-items: center;
+    justify-content: center; font-size: 2rem;
+  }
+  .pandit-name { font-family: 'Cinzel', serif; color: white; font-size: 0.95rem; margin-bottom: 4px; }
+  .pandit-spec { font-size: 0.75rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+  .pandit-rating { color: #F0C040; font-size: 0.85rem; margin: 8px 0; }
+  .pandit-lang { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+  .pandit-btns { display: flex; gap: 8px; margin-top: 14px; }
+  .pandit-btns button {
+    flex: 1; padding: 8px 4px; font-size: 0.75rem; cursor: pointer;
+    border-radius: 2px; transition: all 0.2s;
+    font-family: 'Lato', sans-serif; letter-spacing: 0.03em;
+  }
+  .btn-chat { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+  .btn-chat:hover { background: rgba(200,151,26,0.15); }
+  .btn-video { background: var(--saffron); border: 1px solid var(--saffron); color: white; }
+  .btn-video:hover { background: var(--gold); border-color: var(--gold); color: var(--night); }
+
+  /* CHAT MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75); z-index: 200; align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--night); width: min(500px, 95vw);
+    border: 1px solid rgba(200,151,26,0.3); border-radius: 6px;
+    overflow: hidden; display: flex; flex-direction: column;
+    max-height: 85vh;
+  }
+  .modal-header {
+    background: var(--deep); padding: 16px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(200,151,26,0.2);
+  }
+  .modal-header h4 { font-family: 'Cinzel', serif; color: var(--gold); }
+  .modal-close { background: none; border: none; color: rgba(255,255,255,0.5); font-size: 1.3rem; cursor: pointer; }
+  .modal-close:hover { color: white; }
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 20px;
+    display: flex; flex-direction: column; gap: 14px; min-height: 300px;
+  }
+  .msg { max-width: 80%; }
+  .msg.user { align-self: flex-end; }
+  .msg.bot { align-self: flex-start; }
+  .msg-bubble {
+    padding: 10px 14px; border-radius: 12px; font-size: 0.88rem; line-height: 1.6;
+  }
+  .msg.user .msg-bubble { background: var(--saffron); color: white; border-radius: 12px 12px 2px 12px; }
+  .msg.bot .msg-bubble { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.85); border-radius: 12px 12px 12px 2px; }
+  .msg-name { font-size: 0.7rem; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
+  .chat-input-row {
+    padding: 16px 20px; border-top: 1px solid rgba(200,151,26,0.15);
+    display: flex; gap: 10px;
+  }
+  .chat-input-row input {
+    flex: 1; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+    color: white; padding: 10px 14px; font-family: 'Lato', sans-serif;
+    font-size: 0.9rem; border-radius: 4px; outline: none;
+  }
+  .chat-input-row input:focus { border-color: var(--gold); }
+  .chat-send {
+    background: var(--saffron); border: none; color: white;
+    padding: 10px 18px; font-size: 0.9rem; cursor: pointer; border-radius: 4px;
+  }
+  .chat-send:hover { background: var(--gold); }
+
+  /* CART BADGE */
+  .cart-badge {
+    background: var(--saffron); color: white; border-radius: 50%;
+    width: 18px; height: 18px; font-size: 0.65rem; display: inline-flex;
+    align-items: center; justify-content: center; margin-left: 6px;
+    font-weight: 700; vertical-align: middle;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 28px; right: 28px; z-index: 500;
+    background: var(--night); border: 1px solid var(--gold);
+    color: white; padding: 14px 22px; border-radius: 4px;
+    font-size: 0.88rem; transform: translateY(80px); opacity: 0;
+    transition: all 0.3s; pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-icon { color: var(--gold); margin-right: 8px; }
+
+  /* FOOTER */
+  footer {
+    background: #07070F; border-top: 1px solid rgba(200,151,26,0.15);
+    padding: 48px 5vw 32px; color: rgba(255,255,255,0.35);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.2rem; margin-bottom: 10px; }
+  .footer-brand p { font-size: 0.82rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h5 { font-family: 'Cinzel', serif; color: rgba(255,255,255,0.6); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; font-size: 0.82rem; }
+  .footer-col ul li a { color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; display: flex; justify-content: space-between; font-size: 0.75rem; flex-wrap: wrap; gap: 10px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .puja-grid { grid-template-columns: 1fr; }
+    .astro-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .astro-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span>ॐ</span> Kashi Divine
+  </div>
+  <ul class="nav-links">
+    <li><a href="#store">Store</a></li>
+    <li><a href="#puja">Puja Booking</a></li>
+    <li><a href="#astrology">Astrology</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showToast('🛒 Cart feature coming soon!')">
+    Cart <span class="cart-badge" id="cart-count">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-arch"></div>
+  <div class="om-symbol">ॐ</div>
+  <p class="hero-eyebrow">Sacred from Kashi to Your Door</p>
+  <h1 class="hero-title">The Divine <em>Essence</em> of Varanasi</h1>
+  <p class="hero-sub">काशी की पवित्र भूमि से</p>
+  <p class="hero-desc">Authentic devotional products, traditional puja bookings at sacred ghats, and personal astrology guidance from learned pandits of Kashi.</p>
+  <div class="hero-actions">
+    <a href="#store" class="btn-primary">Explore Store</a>
+    <a href="#puja" class="btn-outline">Book a Puja</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">5000+</div><div class="stat-label">Sacred Products</div></div>
+    <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Pujas Performed</div></div>
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Expert Pandits</div></div>
+    <div class="stat"><div class="stat-num">84</div><div class="stat-label">Ghats Covered</div></div>
+  </div>
+  <div class="diya-container">
+    <div class="diya"><div class="diya-flame"></div><div class="diya-base"></div></div>
+    <div class="diya"><div class="diya-flame"></div><div class="diya-base"></div></div>
+    <div class="diya"><div class="diya-flame"></div><div class="diya-base"></div></div>
+    <div class="diya"><div class="diya-flame"></div><div class="diya-base"></div></div>
+    <div class="diya"><div class="diya-flame"></div><div class="diya-base"></div></div>
+  </div>
+  <div class="ganga-glow"></div>
+</section>
+
+<!-- STORE -->
+<section id="store">
+  <div class="store-header">
+    <div>
+      <p class="section-eyebrow">Sacred Offerings</p>
+      <h2 class="section-title">Devotional Store</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('rudraksha', this)">Rudraksha</button>
+      <button class="filter-btn" onclick="filterProducts('pooja', this)">Pooja Items</button>
+      <button class="filter-btn" onclick="filterProducts('jyotish', this)">Jyotish</button>
+      <button class="filter-btn" onclick="filterProducts('shankh', this)">Shankh</button>
+    </div>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- PUJA BOOKING -->
+<section id="puja">
+  <p class="section-eyebrow">Perform Sacred Rituals</p>
+  <h2 class="section-title">Puja Registration</h2>
+  <div class="section-divider"></div>
+  <div class="puja-grid">
+    <div>
+      <p style="color:var(--muted);font-size:0.9rem;line-height:1.8;margin-bottom:28px;">Book authentic pujas performed by learned Kashi pandits at the sacred ghats of Varanasi. All rituals follow Vedic traditions passed down for generations.</p>
+      <div class="puja-list" id="puja-list"></div>
+    </div>
+    <div class="booking-form">
+      <h3>🕉️ Book Your Puja</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Select Puja</label>
+        <select id="puja-select">
+          <option value="">— Choose a Puja —</option>
+          <option>Rudrabhishek</option>
+          <option>Ganga Aarti (Special Seat)</option>
+          <option>Satyanarayan Katha</option>
+          <option>Kaal Sarp Dosh Nivaran</option>
+          <option>Mahamrityunjaya Jaap</option>
+          <option>Pitru Tarpan</option>
+          <option>Vivah Puja</option>
+          <option>Griha Pravesh</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <input type="time">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Location / Ghat (Varanasi)</label>
+        <select>
+          <option value="">— Select Location —</option>
+          <optgroup label="Most Sacred Ghats">
+            <option>Dashashwamedh Ghat</option>
+            <option>Manikarnika Ghat</option>
+            <option>Assi Ghat</option>
+            <option>Panchganga Ghat</option>
+            <option>Harishchandra Ghat</option>
+          </optgroup>
+          <optgroup label="Other Varanasi Ghats">
+            <option>Tulsi Ghat</option>
+            <option>Kedar Ghat</option>
+            <option>Scindia Ghat</option>
+            <option>Rana Ghat</option>
+            <option>Narad Ghat</option>
+            <option>Raj Ghat</option>
+            <option>Nishad Ghat</option>
+          </optgroup>
+          <optgroup label="Temples">
+            <option>Kashi Vishwanath Temple</option>
+            <option>Sankat Mochan Temple</option>
+            <option>Durga Kund Temple</option>
+            <option>Bharat Mata Mandir</option>
+          </optgroup>
+          <optgroup label="Other Cities">
+            <option>Prayagraj (Sangam)</option>
+            <option>Ayodhya</option>
+            <option>Mathura</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Special Requests / Gotra / Sankalp</label>
+        <textarea placeholder="Enter your gotra, wishes, or any specific requirements..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="handleBooking()">Register for Puja →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ASTROLOGY -->
+<section id="astrology">
+  <p class="section-eyebrow">Ancient Vedic Wisdom</p>
+  <h2 class="section-title">Astrology Consultation</h2>
+  <div class="section-divider" style="background: var(--gold);"></div>
+  <p style="color:rgba(255,255,255,0.5);max-width:560px;line-height:1.8;font-size:0.95rem;">Connect directly with Kashi's most revered astrologers — masters of Parashari Jyotish, Prashna, and Nadi shastra. Get clarity on life, career, health, and relationships.</p>
+
+  <div class="astro-grid">
+    <div class="astro-card">
+      <div class="astro-icon">💬</div>
+      <h3>Chat Consultation</h3>
+      <p>Text-based consultation with a Vedic astrologer. Share your birth details, get written analysis and remedies at your convenience.</p>
+      <div class="astro-card-price">₹299 / 30 min</div>
+      <button class="astro-btn" onclick="openChat('Astrologer')">Start Chat Now</button>
+    </div>
+    <div class="astro-card" style="border-color: rgba(232,80,10,0.4);">
+      <div class="astro-icon">📹</div>
+      <h3>Video Call</h3>
+      <p>Face-to-face Vedic consultation via video call. Deep analysis of your kundali with personalized remedies, muhurat, and guidance.</p>
+      <div class="astro-card-price">₹799 / 45 min</div>
+      <button class="astro-btn primary" onclick="showToast('📹 Video call booking — coming soon!')">Book Video Call</button>
+    </div>
+    <div class="astro-card">
+      <div class="astro-icon">📜</div>
+      <h3>Kundali Report</h3>
+      <p>Comprehensive written Janam Kundali with full analysis: Dasha, Yoga, Dosha, compatibility, and yearly predictions.</p>
+      <div class="astro-card-price">₹1,499</div>
+      <button class="astro-btn" onclick="showToast('📜 Report order — coming soon!')">Order Report</button>
+    </div>
+  </div>
+
+  <div class="pandits-section">
+    <h3>Our Expert Pandits & Astrologers</h3>
+    <div class="pandits-grid" id="pandits-grid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>ॐ Kashi Divine</h3>
+      <p>Bringing the sacred traditions of Varanasi to devotees across the world. Authentic products, genuine rituals, and learned guidance.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Store</h5>
+      <ul>
+        <li><a href="#">Rudraksha Malas</a></li>
+        <li><a href="#">Shankh Collection</a></li>
+        <li><a href="#">Kashi Bhasma</a></li>
+        <li><a href="#">Yantra & Crystals</a></li>
+        <li><a href="#">Pooja Samagri</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Pujas</h5>
+      <ul>
+        <li><a href="#">Rudrabhishek</a></li>
+        <li><a href="#">Ganga Aarti</a></li>
+        <li><a href="#">Pitru Paksha</a></li>
+        <li><a href="#">Wedding Pujas</a></li>
+        <li><a href="#">Griha Pravesh</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Help</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Kashi Divine. Varanasi, Uttar Pradesh.</span>
+    <span>🙏 Har Har Mahadev</span>
+  </div>
+</footer>
+
+<!-- CHAT MODAL -->
+<div class="modal-overlay" id="chat-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h4>🔮 Astrology Chat</h4>
+      <button class="modal-close" onclick="closeChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Type your question…" onkeydown="if(event.key==='Enter') sendChat()">
+      <button class="chat-send" onclick="sendChat()">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span class="toast-icon">✓</span><span id="toast-msg"></span></div>
+
+<script>
+  // ── PRODUCTS DATA ──
+  const products = [
+    { cat:'rudraksha', name:'Panchmukhi Rudraksha Mala', emoji:'📿', desc:'108+1 beads, Nepal origin, energised at Kashi Vishwanath.', price:'₹1,299', badge:'Bestseller' },
+    { cat:'rudraksha', name:'Saptamukhi Rudraksha', emoji:'🌿', desc:'7-faced Rudraksha for wealth and prosperity. Certified.', price:'₹2,499', badge:null },
+    { cat:'shankh', name:'Dakshinavarti Shankh', emoji:'🐚', desc:'Rare right-handed conch, brings Lakshmi\'s blessings.', price:'₹3,799', badge:'Rare' },
+    { cat:'pooja', name:'Kashi Bhasma (Vibhuti)', emoji:'🌀', desc:'Sacred ash from Manikarnika Ghat, 50g in silver box.', price:'₹499', badge:null },
+    { cat:'jyotish', name:'Sphatik Shree Yantra', emoji:'🔷', desc:'Natural quartz crystal Yantra, consecrated by pandits.', price:'₹2,199', badge:null },
+    { cat:'pooja', name:'Ganga Jal (Blessed)', emoji:'💧', desc:'Holy Ganga water in copper vessel, from Harishchandra Ghat.', price:'₹349', badge:null },
+    { cat:'jyotish', name:'Blue Sapphire (Neelam)', emoji:'💎', desc:'Certified Neelam for Saturn. Comes with report & energisation.', price:'₹8,999', badge:'Premium' },
+    { cat:'rudraksha', name:'Ek Mukhi Rudraksha', emoji:'🔴', desc:'One-faced Rudraksha representing Lord Shiva. Very powerful.', price:'₹5,499', badge:'Sacred' },
+    { cat:'pooja', name:'Copper Puja Thali Set', emoji:'🫙', desc:'Complete thali with diya, ghanti, kalash, and accessories.', price:'₹899', badge:null },
+    { cat:'shankh', name:'Panchjanya Shankh', emoji:'🐚', desc:'Battle conch replica with sacred carvings. 15cm.', price:'₹1,599', badge:null },
+    { cat:'jyotish', name:'Parad Shivling (Mercury)', emoji:'🪨', desc:'Solidified mercury Shivling, highly auspicious.', price:'₹4,299', badge:'Rare' },
+    { cat:'pooja', name:'Tulsi Mala (Tulsi Beads)', emoji:'📿', desc:'108-bead Tulsi wood mala for Vishnu worship.', price:'₹299', badge:null },
+  ];
+
+  let cartCount = 0;
+
+  function renderProducts(filter='all') {
+    const grid = document.getElementById('products-grid');
+    const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+    grid.innerHTML = filtered.map(p => `
+      <div class="product-card">
+        <div class="product-img">${p.emoji}${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}</div>
+        <div class="product-body">
+          <div class="product-cat">${p.cat}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-desc">${p.desc}</div>
+          <div class="product-footer">
+            <div class="product-price">${p.price}</div>
+            <button class="add-btn" onclick="addToCart('${p.name}')">+ Add</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(cat);
+  }
+
+  function addToCart(name) {
+    cartCount++;
+    document.getElementById('cart-count').textContent = cartCount;
+    showToast(`✅ ${name} added to cart`);
+  }
+
+  // ── PUJAS DATA ──
+  const pujas = [
+    { icon:'🔱', name:'Rudrabhishek', desc:'Abhishek of Shivling with milk, honey & sacred herbs. 2 hrs.', price:'₹2,100' },
+    { icon:'🕯️', name:'Ganga Aarti (Special Seat)', desc:'Reserved front seat at Dashashwamedh Ghat evening aarti.', price:'₹1,500' },
+    { icon:'📖', name:'Satyanarayan Katha', desc:'Full Katha with samagri, prasad, and 4 pandits.', price:'₹5,100' },
+    { icon:'🐍', name:'Kaal Sarp Dosh Nivaran', desc:'Powerful remedy puja at Kashi Vishwanath.', price:'₹7,500' },
+    { icon:'🙏', name:'Mahamrityunjaya Jaap', desc:'1,25,000 Mahamrityunjaya mantra jaap for health.', price:'₹11,000' },
+    { icon:'💧', name:'Pitru Tarpan', desc:'Ancestral ritual at Pind Ghat for departed souls.', price:'₹3,100' },
+  ];
+
+  function renderPujas() {
+    document.getElementById('puja-list').innerHTML = pujas.map(p => `
+      <div class="puja-card" onclick="selectPuja(this, '${p.name}')">
+        <div class="puja-icon">${p.icon}</div>
+        <div class="puja-card-info">
+          <h4>${p.name}</h4>
+          <p>${p.desc}</p>
+        </div>
+        <div class="puja-price-tag">${p.price}</div>
+      </div>`).join('');
+  }
+
+  function selectPuja(el, name) {
+    document.querySelectorAll('.puja-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('puja-select').value = name;
+  }
+
+  function handleBooking() {
+    showToast('🙏 Puja registration received! We will confirm via WhatsApp.');
+  }
+
+  // ── PANDITS DATA ──
+  const pandits = [
+    { icon:'👳', name:'Pt. Ramashankar Shastri', spec:'Jyotish Acharya', rating:'⭐⭐⭐⭐⭐', lang:'Hindi, Sanskrit', exp:'32 yrs' },
+    { icon:'🧘', name:'Pt. Devendra Tripathi', spec:'Vastu & Tantra', rating:'⭐⭐⭐⭐⭐', lang:'Hindi, English', exp:'18 yrs' },
+    { icon:'👳', name:'Pt. Vinod Mishra', spec:'Kundali & Prashna', rating:'⭐⭐⭐⭐½', lang:'Hindi, Bhojpuri', exp:'25 yrs' },
+    { icon:'🧘', name:'Pt. Suresh Pandey', spec:'Nadi & Palmistry', rating:'⭐⭐⭐⭐⭐', lang:'Hindi, English', exp:'20 yrs' },
+  ];
+
+  function renderPandits() {
+    document.getElementById('pandits-grid').innerHTML = pandits.map(p => `
+      <div class="pandit-card">
+        <div class="pandit-avatar">${p.icon}</div>
+        <div class="pandit-name">${p.name}</div>
+        <div class="pandit-spec">${p.spec}</div>
+        <div class="pandit-rating">${p.rating}</div>
+        <div class="pandit-lang">${p.lang} · ${p.exp}</div>
+        <div class="pandit-btns">
+          <button class="btn-chat" onclick="openChat('${p.name}')">💬 Chat</button>
+          <button class="btn-video" onclick="showToast('📹 Video call booking coming soon!')">📹 Call</button>
+        </div>
+      </div>`).join('');
+  }
+
+  // ── CHAT ──
+  let currentPandit = '';
+  const astroResponses = [
+    "🙏 Namaste! Please share your date, time, and place of birth for accurate analysis.",
+    "Based on your Lagna, I see some auspicious planetary combinations. Can you tell me which area of life concerns you most?",
+    "The current Dasha period is significant for you. I recommend wearing a specific gemstone after proper consultation.",
+    "Saturn's transit over your natal Moon suggests some challenges, but with the right remedies, these can be minimised.",
+    "Chanting the Mahamrityunjaya mantra 108 times daily will bring health and protection to you.",
+    "Your Kundali shows a strong 5th house — children, creativity, and past life merits are all indicated.",
+  ];
+  let astroIndex = 0;
+
+  function openChat(name) {
+    currentPandit = name;
+    document.getElementById('chat-messages').innerHTML = `
+      <div class="msg bot">
+        <div class="msg-name">${name}</div>
+        <div class="msg-bubble">🙏 Har Har Mahadev! I am ${name}. How may I guide you on your spiritual journey today?</div>
+      </div>`;
+    document.getElementById('chat-modal').classList.add('open');
+  }
+
+  function closeChat() {
+    document.getElementById('chat-modal').classList.remove('open');
+  }
+
+  function sendChat() {
+    const input = document.getElementById('chat-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+    const msgs = document.getElementById('chat-messages');
+    msgs.innerHTML += `<div class="msg user"><div class="msg-bubble">${msg}</div></div>`;
+    input.value = '';
+    msgs.scrollTop = msgs.scrollHeight;
+    setTimeout(() => {
+      msgs.innerHTML += `
+        <div class="msg bot">
+          <div class="msg-name">${currentPandit}</div>
+          <div class="msg-bubble">${astroResponses[astroIndex % astroResponses.length]}</div>
+        </div>`;
+      astroIndex++;
+      msgs.scrollTop = msgs.scrollHeight;
+    }, 900);
+  }
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ── INIT ──
+  renderProducts();
+  renderPujas();
+  renderPandits();
+</script>
+</body>
+</html>
